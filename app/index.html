@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>USAID Atlas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/app/app.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/deck.gl@9.0.38/dist.min.js"></script>
+</head>
+<body>
+<header id="top">
+  <div class="brand">USAID <b>Atlas</b></div>
+  <form id="searchForm" autocomplete="off">
+    <input id="q" placeholder="Search names, places, words…   (Enter)" spellcheck="false">
+  </form>
+  <button id="askBtn" class="btn">Ask</button>
+  <button id="mergeBtn" class="btn ghost" title="Review suggested merges">Merges <span id="mergeCount" class="badge"></span></button>
+  <button id="settingsBtn" class="btn ghost" title="Models">⚙ Models</button>
+</header>
+
+<aside id="left">
+  <div class="tabs" id="entTabs">
+    <button data-t="PERSON" class="on">People</button>
+    <button data-t="ORG">Orgs</button>
+    <button data-t="UNIT">USAID offices</button>
+    <button data-t="PLACE">Places</button>
+  </div>
+  <input id="entFilter" placeholder="Filter…" spellcheck="false">
+  <div id="selChips"></div>
+  <div id="entList"></div>
+  <div class="hint">Click to light up everything connected. Ctrl-click adds a second name; only what they share stays lit.</div>
+</aside>
+
+<main id="center">
+  <div id="map"></div>
+  <div id="legend">
+    <div><i class="ln solid g-A"></i>paid for</div>
+    <div><i class="ln solid g-B"></i>done</div>
+    <div><i class="ln dash g-C"></i>proposed</div>
+    <div><i class="ln dash g-D"></i>discussed</div>
+    <div class="sep"></div>
+    <label><input type="checkbox" id="showRegions" checked> regions</label>
+    <label><input type="checkbox" id="showHQ" checked> company HQs</label>
+  </div>
+  <div id="inView"></div>
+  <section id="timeline">
+    <div class="tl-controls">
+      <button id="tlPrev" class="btn sm" title="Previous date (←)">◀</button>
+      <button id="tlPlay" class="btn sm" title="Play">▶</button>
+      <button id="tlNext" class="btn sm" title="Next date (→)">▶▏</button>
+      <select id="tlSpan" title="How much time is shown">
+        <option value="all" selected>All time</option>
+        <option value="7">1 week</option>
+        <option value="31">1 month</option>
+        <option value="92">3 months</option>
+        <option value="365">1 year</option>
+      </select>
+      <span id="tlLabel"></span>
+      <label class="tk"><input type="checkbox" id="tkWritten" checked><i class="tick-w"></i>written</label>
+      <label class="tk"><input type="checkbox" id="tkEvent" checked><i class="tick-e"></i>event</label>
+      <span id="tlCount"></span>
+    </div>
+    <canvas id="tlCanvas"></canvas>
+  </section>
+</main>
+
+<aside id="right">
+  <div class="tabs" id="rTabs">
+    <button data-p="sel" class="on">Selection</button>
+    <button data-p="days">Timeline</button>
+    <button data-p="res">Results</button>
+    <button data-p="ask">Ask</button>
+  </div>
+  <div class="panel on" id="p-sel"><div class="empty">Pick a person, organization, office or place on the left, or click a pin on the map.</div></div>
+  <div class="panel" id="p-days"></div>
+  <div class="panel" id="p-res"><div class="empty">Type in the search box and press Enter.</div></div>
+  <div class="panel" id="p-ask">
+    <div class="askbox">
+      <textarea id="askQ" rows="3" placeholder="Ask a question about the files… e.g. What did USAID ask Meta to do in Guatemala?"></textarea>
+      <div class="row"><select id="askModel"></select><button id="askGo" class="btn">Ask</button></div>
+      <div class="hint">Answers use only passages found in the files, cite them as [S1], [S2]… Click a tag to open the page.</div>
+    </div>
+    <div id="askOut"></div>
+  </div>
+</aside>
+
+<div id="windows"></div>
+<div id="tip"></div>
+<div id="modal" class="hidden"><div class="mbox" id="mbox"></div></div>
+
+<script src="/app/app.js"></script>
+</body>
+</html>

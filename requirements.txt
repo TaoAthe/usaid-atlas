@@ -1,0 +1,5 @@
+pymupdf
+rapidfuzz
+python-dateutil
+geonamescache
+numpy

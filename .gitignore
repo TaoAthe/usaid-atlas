@@ -1,0 +1,11 @@
+# local environment
+.venv/
+__pycache__/
+*.pyc
+
+# your settings and API keys - never commit
+config.json
+
+# built data (rebuild with build\build_layer.py and build\enrich.py)
+data/
+*.log

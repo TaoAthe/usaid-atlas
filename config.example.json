@@ -1,0 +1,45 @@
+{
+  "ollama_url": "http://localhost:11434",
+  "embed_model": "nomic-embed-text:latest",
+  "models": {
+    "summary": "ollama/qwen3.5:latest",
+    "ask": "ollama/qwen3.5:latest"
+  },
+  "providers": {
+    "lmstudio": {
+      "base_url": "http://localhost:1234/v1",
+      "api_key": "",
+      "enabled": false
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key": "",
+      "enabled": false
+    },
+    "gonkarouter": {
+      "base_url": "https://api.gonkarouter.io/v1",
+      "api_key": "",
+      "api_key_env": "GONKA_ROUTER_API_KEY",
+      "enabled": false
+    },
+    "openai": {
+      "label": "ChatGPT (OpenAI)",
+      "type": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "",
+      "api_key_env": "OPENAI_API_KEY",
+      "enabled": false,
+      "byok": true
+    },
+    "anthropic": {
+      "label": "Claude (Anthropic)",
+      "type": "anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "api_key": "",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "enabled": false,
+      "byok": true
+    }
+  },
+  "num_ctx": 8192
+}
